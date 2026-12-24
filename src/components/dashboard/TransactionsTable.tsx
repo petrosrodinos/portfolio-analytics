@@ -96,14 +96,14 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
               value={f.query}
               onChange={(e) => set({ query: e.target.value })}
               placeholder="Security, description or number"
-              className="h-11 pl-9 text-base"
+              className="pl-9"
             />
           </div>
         </Field>
 
         <Field label="Type">
           <Select value={f.type} onValueChange={(v) => set({ type: v })}>
-            <SelectTrigger aria-label="Type" className="h-11 w-full">
+            <SelectTrigger aria-label="Type" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -133,7 +133,7 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
 
         <Field label="Security">
           <Select value={f.symbol} onValueChange={(v) => set({ symbol: v })}>
-            <SelectTrigger aria-label="Security" className="h-11 w-full">
+            <SelectTrigger aria-label="Security" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -148,15 +148,15 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
         </Field>
 
         <Field label="From" htmlFor="tx-from">
-          <Input id="tx-from" type="date" className="h-11 text-base" min={firstDay} max={f.to || lastDay} value={f.from} onChange={(e) => set({ from: e.target.value })} />
+          <Input id="tx-from" type="date" min={firstDay} max={f.to || lastDay} value={f.from} onChange={(e) => set({ from: e.target.value })} />
         </Field>
         <Field label="To" htmlFor="tx-to">
-          <Input id="tx-to" type="date" className="h-11 text-base" min={f.from || firstDay} max={lastDay} value={f.to} onChange={(e) => set({ to: e.target.value })} />
+          <Input id="tx-to" type="date" min={f.from || firstDay} max={lastDay} value={f.to} onChange={(e) => set({ to: e.target.value })} />
         </Field>
 
         <Field label="Currency">
           <Select value={f.currency} onValueChange={(v) => set({ currency: v })}>
-            <SelectTrigger aria-label="Currency" className="h-11 w-full">
+            <SelectTrigger aria-label="Currency" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -173,6 +173,7 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
         <Field label="Money">
           <Segmented
             label="Money in or out"
+            fill
             value={f.direction}
             onChange={(v) => set({ direction: v })}
             options={[
@@ -197,7 +198,7 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {active > 0 && (
-            <Button variant="ghost" className="h-11" onClick={() => set(EMPTY)}>
+            <Button variant="ghost" onClick={() => set(EMPTY)}>
               <XIcon /> Clear {active === 1 ? 'filter' : `${active} filters`}
             </Button>
           )}
@@ -260,13 +261,13 @@ export function TransactionsTable({ analysis: a }: { analysis: Analysis }) {
       </Table>
 
       <div className="mt-4 flex items-center justify-end gap-3">
-        <Button variant="outline" className="h-11" disabled={current <= 0} onClick={() => setPage(current - 1)}>
+        <Button variant="outline" disabled={current <= 0} onClick={() => setPage(current - 1)}>
           <ChevronLeftIcon /> Previous
         </Button>
         <span className="text-[15px] text-muted-foreground">
           Page {current + 1} of {pages}
         </span>
-        <Button variant="outline" className="h-11" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>
+        <Button variant="outline" disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>
           Next <ChevronRightIcon />
         </Button>
       </div>

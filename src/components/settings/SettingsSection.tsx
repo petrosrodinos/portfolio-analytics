@@ -68,7 +68,7 @@ function FilesPanel({ files, onRemove, onClear }: { files: ImportedFile[]; onRem
                 ))}
               </div>
             </div>
-            <Button variant="ghost" className="h-11 shrink-0" aria-label={`Remove ${f.name}`} onClick={() => onRemove(f.key)}>
+            <Button variant="ghost" className="shrink-0" aria-label={`Remove ${f.name}`} onClick={() => onRemove(f.key)}>
               <Trash2Icon /> Remove
             </Button>
           </li>
@@ -76,7 +76,7 @@ function FilesPanel({ files, onRemove, onClear }: { files: ImportedFile[]; onRem
       </ul>
       <Button
         variant="destructive"
-        className="mt-4 h-11"
+        className="mt-4"
         onClick={() => {
           if (armed) {
             onClear();
@@ -105,7 +105,7 @@ function RatesPanel({ portfolio }: { portfolio: Portfolio }) {
 
       {others.length > 0 && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button variant="outline" className="h-11" onClick={live.refresh} disabled={live.status === 'loading'}>
+          <Button variant="outline" onClick={live.refresh} disabled={live.status === 'loading'}>
             <RefreshCwIcon className={live.status === 'loading' ? 'animate-spin' : ''} />
             {live.status === 'loading' ? 'Checking rates…' : 'Refresh rates'}
           </Button>
@@ -141,7 +141,7 @@ function RatesPanel({ portfolio }: { portfolio: Portfolio }) {
                 inputMode="decimal"
                 step="0.0001"
                 min="0"
-                className="h-11 max-w-56 text-base"
+                className="max-w-56"
                 placeholder={(ecb?.rate ?? data?.rate)?.toFixed(5) ?? 'Enter a rate'}
                 defaultValue={settings.rates[c] ?? ''}
                 onChange={(e) => setRate(c, e.target.value ? Number(e.target.value) : null)}

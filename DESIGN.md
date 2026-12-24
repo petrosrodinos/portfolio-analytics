@@ -120,6 +120,9 @@ above. Custom composites live in `src/components/<area>/`.
   destructive actions need a second click to confirm.
 - **Toasts** (sonner): import results, one per batch.
 - Interactive targets ≥ 44px, visible focus ring, keyboard reachable.
+- **One control height: 44px (`h-11`)** for inputs, dropdowns, buttons, segmented
+  controls and chips, so controls in the same row always line up. It lives in the
+  components (`ui/input`, `ui/select`, `ui/button`, `Segmented`), not on each screen.
 
 ## Charts
 

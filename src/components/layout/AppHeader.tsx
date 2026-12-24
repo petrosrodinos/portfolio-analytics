@@ -33,7 +33,7 @@ export function AppHeader({ portfolio }: { portfolio: Portfolio }) {
         <div className="flex flex-wrap items-center gap-2">
           {analysis && platforms.length > 1 && (
             <Select value={filter.platform || ALL} onValueChange={(v) => setFilter({ ...filter, platform: v === ALL ? '' : v })}>
-              <SelectTrigger aria-label="Platform" className="h-11 min-w-36 border-white/15 bg-white/5 text-ink-foreground">
+              <SelectTrigger aria-label="Platform" className="min-w-36 border-white/15 bg-white/5 text-ink-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -48,7 +48,7 @@ export function AppHeader({ portfolio }: { portfolio: Portfolio }) {
           )}
           {analysis && (
             <Select value={filter.year || ALL} onValueChange={(v) => setFilter({ ...filter, year: v === ALL ? '' : v })}>
-              <SelectTrigger aria-label="Period" className="h-11 min-w-32 border-white/15 bg-white/5 text-ink-foreground">
+              <SelectTrigger aria-label="Period" className="min-w-32 border-white/15 bg-white/5 text-ink-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -75,7 +75,7 @@ export function AppHeader({ portfolio }: { portfolio: Portfolio }) {
                   e.target.value = '';
                 }}
               />
-              <Button className="h-11 px-4 text-[15px]" onClick={() => input.current?.click()} disabled={busy}>
+              <Button className="px-4 text-[15px]" onClick={() => input.current?.click()} disabled={busy}>
                 {busy ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
                 Add files
               </Button>
