@@ -1,0 +1,10 @@
+node_modules
+dist
+.vercel
+*.local
+.DS_Store
+# Never commit real broker exports
+*.xlsx
+*.xls
+*.csv
+*.tsbuildinfo

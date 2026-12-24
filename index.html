@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="See what your investing really earned and what it cost: deposits, value, gains and fees across your broker accounts." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Portfolio analytics</title>
+    <meta name="theme-color" content="#0d0d0d" />
+    <script>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      try {
+        const t = localStorage.getItem('portfolio-analytics.theme') || 'system';
+        const dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

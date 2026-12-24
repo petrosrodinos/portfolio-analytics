@@ -1,0 +1,140 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/sofia-sans-condensed";
+
+/* Design tokens: see DESIGN.md. */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-heading: 'Sofia Sans Condensed Variable', 'Arial Narrow', sans-serif;
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #0d0d0d;
+  --card: #ffffff;
+  --card-foreground: #0d0d0d;
+  --popover: #ffffff;
+  --popover-foreground: #0d0d0d;
+  --primary: #ff4a1c;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f3f1;
+  --secondary-foreground: #0d0d0d;
+  --muted: #f6f3f1;
+  --muted-foreground: #6b6560;
+  --accent: #f6f3f1;
+  --accent-foreground: #0d0d0d;
+  --destructive: #e03a12;
+  --border: #e7e2de;
+  --input: #ddd6d1;
+  --ring: #ff4a1c;
+  --ink: #0d0d0d;
+  --ink-foreground: #ffffff;
+  --gain: #13824a;
+  --loss: #e03a12;
+  --chart-1: #ff4a1c;
+  --chart-2: #0d0d0d;
+  --chart-3: #a39a94;
+  --chart-4: #ffb39e;
+  --chart-5: #7a2a14;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: #120d0b;
+  --foreground: #f4eeea;
+  --card: #1a1310;
+  --card-foreground: #f4eeea;
+  --popover: #1a1310;
+  --popover-foreground: #f4eeea;
+  --primary: #ff5a2e;
+  --primary-foreground: #ffffff;
+  --secondary: #241b17;
+  --secondary-foreground: #f4eeea;
+  --muted: #241b17;
+  --muted-foreground: #a49a94;
+  --accent: #241b17;
+  --accent-foreground: #f4eeea;
+  --destructive: #ff6a42;
+  --border: #2e2521;
+  --input: #3a2f2a;
+  --ring: #ff5a2e;
+  --ink: #050302;
+  --ink-foreground: #f4eeea;
+  --gain: #3ccf83;
+  --loss: #ff6a42;
+  --chart-1: #ff5a2e;
+  --chart-2: #f4eeea;
+  --chart-3: #8a7f79;
+  --chart-4: #a8432a;
+  --chart-5: #ffb39e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 80px;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    @apply font-heading font-extrabold;
+    line-height: 1.02;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
